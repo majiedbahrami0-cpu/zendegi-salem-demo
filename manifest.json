@@ -1,0 +1,20 @@
+{
+  "name": "باشگاه زندگی سالم",
+  "short_name": "زندگی سالم",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0C0E",
+  "theme_color": "#0B0C0E",
+  "dir": "rtl",
+  "lang": "fa",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
