@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0C0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="زندگی سالم" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>باشگاه زندگی سالم — وب‌اپ اختصاصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="club-identity" id="openBrandModalBtn" title="کلیک برای تغییر نام و رنگ باشگاه">
+        <div class="club-logo" id="clubLogoLetter">ز</div>
+        <div class="club-meta">
+          <div class="club-name" id="clubNameText">باشگاه زندگی سالم</div>
+          <div class="club-sub" id="clubSubText">باشگاه بدنسازی و تندرستی</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn streak-pill" id="qrQuickBtn" title="شبیه‌سازی اسکن QR دستگاه">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-1"/><path d="M14 20h6"/></svg>
+          <span>QR دستگاه</span>
+        </button>
+        <button class="icon-btn" id="brandSettingsBtn" aria-label="تنظیمات دمو" title="تغییر نام و رنگ باشگاه (حالت پرزنت)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="main-content">
+
+      <!-- TAB 1: HOME -->
+      <section class="view active" id="view-home">
+        <div class="greeting-row">
+          <div>
+            <div class="eyebrow">امروز • سه‌شنبه ۹ دی</div>
+            <h1 class="page-title">سلام <span id="athleteNameText">امیرحسین</span></h1>
+          </div>
+          <div class="streak-badge">
+            <span class="flame">🔥</span>
+            <span id="streakCount">۱۲</span>
+            <span class="streak-label">روز</span>
+          </div>
+        </div>
+
+        <!-- Club Membership Status Card -->
+        <div class="card membership-card">
+          <div class="membership-left">
+            <span class="badge-vip">اشتراک فعال VIP</span>
+            <div class="membership-days"><strong>۲۲ روز</strong> تا پایان شهریه</div>
+            <div class="membership-hint">کد عضویت: <span class="mono">IR-4082</span> • مربی: <span id="coachNameHome">مربی شهاب</span></div>
+          </div>
+          <button class="btn-soft-accent" id="renewDemoBtn">تمدید آنلاین</button>
+        </div>
+
+        <!-- Today's Routine Hero Card -->
+        <div class="card hero-routine-card">
+          <img src="./assets/hero-athlete.jpg" alt="" class="hero-bg-art" aria-hidden="true" />
+          <div class="hero-content">
+            <div class="hero-top">
+              <span class="hero-tag">
+                <span class="dot-live"></span>
+                برنامه امروز (ارسالی از مربی)
+              </span>
+              <span class="hero-duration">۴۵ دقیقه</span>
+            </div>
+            <h2 class="hero-title" id="todayRoutineTitle">بالاتنه — سینه و پشت‌بازو</h2>
+            <p class="hero-desc" id="todayRoutineMeta">۴ حرکت • ۱۲ ست • تمرکز روی افزایش قدرت</p>
+            <div class="hero-muscles" id="todayRoutineTags">
+              <span class="chip">سینه</span>
+              <span class="chip">پشت‌بازو</span>
+              <span class="chip">سرشانه جلو</span>
+            </div>
+            <button class="btn-primary-full" id="startTodayWorkoutBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>شروع تمرین امروز</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Weekly Day Strip -->
+        <div class="card week-card">
+          <div class="week-days" id="weekDaysStrip">
+            <div class="day-item done"><span>ش</span><div class="day-circle">✓</div></div>
+            <div class="day-item done"><span>ی</span><div class="day-circle">✓</div></div>
+            <div class="day-item rest"><span>د</span><div class="day-circle">—</div></div>
+            <div class="day-item today"><span>س</span><div class="day-circle">●</div></div>
+            <div class="day-item"><span>چ</span><div class="day-circle"></div></div>
+            <div class="day-item"><span>پ</span><div class="day-circle"></div></div>
+            <div class="day-item rest"><span>ج</span><div class="day-circle">—</div></div>
+          </div>
+        </div>
+
+        <!-- Weekly Stats Card -->
+        <div class="section-header">
+          <h3>عملکرد این هفته</h3>
+          <span class="section-link" data-goto="progress">جزئیات بیشتر</span>
+        </div>
+        <div class="card stats-card">
+          <div class="stat-col">
+            <div class="stat-label">حجم کل</div>
+            <div class="stat-val" id="homeVolumeVal">۱۲.۴ <small>تن</small></div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-label">ست‌های ثبت‌شده</div>
+            <div class="stat-val" id="homeSetsVal">۳۴</div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-label">رکورد جدید</div>
+            <div class="stat-val accent-text" id="homePrVal">۲</div>
+          </div>
+          <div class="ring-wrap">
+            <svg class="progress-ring" width="54" height="54" viewBox="0 0 54 54">
+              <circle cx="27" cy="27" r="21" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5"/>
+              <circle id="weeklyRingCircle" cx="27" cy="27" r="21" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="44" transform="rotate(-90 27 27)"/>
+            </svg>
+            <span class="ring-text">۳/۴</span>
+          </div>
+        </div>
+
+        <!-- Nutrition Summary Card -->
+        <div class="section-header">
+          <h3>تغذیه امروز</h3>
+          <span class="section-muted">هدف: ۲٬۶۰۰ کالری</span>
+        </div>
+        <div class="card nutrition-card">
+          <div class="macro-item">
+            <div class="macro-top"><span>پروتئین</span><strong>۱۳۵ / ۱۶۵ گرم</strong></div>
+            <div class="macro-bar"><div class="macro-fill" style="width: 82%; background: var(--accent);"></div></div>
+          </div>
+          <div class="macro-item">
+            <div class="macro-top"><span>کربوهیدرات</span><strong>۲۱۰ / ۲۸۰ گرم</strong></div>
+            <div class="macro-bar"><div class="macro-fill" style="width: 75%; background: var(--sage);"></div></div>
+          </div>
+          <div class="macro-item">
+            <div class="macro-top"><span>آب نوشیده‌شده</span><strong>۲.۵ / ۳.۵ لیتر</strong></div>
+            <div class="macro-bar"><div class="macro-fill" style="width: 71%; background: #74B3CE;"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TRAIN / BODY MAP -->
+      <section class="view" id="view-train">
+        <div class="eyebrow">انتخاب هوشمند عضله</div>
+        <h1 class="page-title">امروز روی چی تمرکز کنیم؟</h1>
+        <p class="subtitle">روی هر عضله بزنید تا تمرین اختصاصی با دستگاه‌های باشگاه ساخته شود.</p>
+
+        <div class="card bodymap-card">
+          <div class="bodymap-labels">
+            <span>نمای جلو</span>
+            <span>نمای پشت</span>
+          </div>
+          <div class="bodymap-stage">
+            <img src="./assets/body-map-base.jpg" alt="نقشه آناتومی عضلات بدن" class="bodymap-img" />
+            <svg viewBox="0 0 1000 750" class="bodymap-overlay" aria-label="انتخاب عضلات روی نقشه آناتومی">
+              <!-- FRONT VIEW (Left figure, center x=272) -->
+              <!-- Shoulders Front -->
+              <g class="muscle-group" data-muscle="shoulders">
+                <path d="M178 184 Q192 164 214 176 L208 228 Q182 228 175 206 Z"/>
+                <path d="M366 184 Q352 164 330 176 L336 228 Q362 228 369 206 Z"/>
+              </g>
+              <!-- Chest -->
+              <g class="muscle-group active" data-muscle="chest">
+                <path d="M208 186 Q238 176 270 194 L270 238 Q240 248 210 232 Q203 210 208 186 Z"/>
+                <path d="M336 186 Q306 176 274 194 L274 238 Q304 248 334 232 Q341 210 336 186 Z"/>
+              </g>
+              <!-- Biceps -->
+              <g class="muscle-group" data-muscle="biceps">
+                <path d="M174 226 L206 232 L193 312 L163 302 Z"/>
+                <path d="M370 226 L338 232 L351 312 L381 302 Z"/>
+              </g>
+              <!-- Abs -->
+              <g class="muscle-group" data-muscle="abs">
+                <rect x="242" y="250" width="27" height="27" rx="8"/>
+                <rect x="275" y="250" width="27" height="27" rx="8"/>
+                <rect x="243" y="282" width="26" height="28" rx="8"/>
+                <rect x="275" y="282" width="26" height="28" rx="8"/>
+                <rect x="246" y="315" width="23" height="36" rx="8"/>
+                <rect x="275" y="315" width="23" height="36" rx="8"/>
+              </g>
+              <!-- Front Quads / Legs -->
+              <g class="muscle-group" data-muscle="legs">
+                <path d="M209 382 Q238 398 269 412 L264 532 Q235 544 214 522 Q200 450 209 382 Z"/>
+                <path d="M335 382 Q306 398 275 412 L280 532 Q309 544 330 522 Q344 450 335 382 Z"/>
+              </g>
+
+              <!-- BACK VIEW (Right figure, center x=728) -->
+              <!-- Rear Shoulders -->
+              <g class="muscle-group" data-muscle="shoulders">
+                <path d="M632 184 Q650 164 672 178 L664 228 Q638 228 628 206 Z"/>
+                <path d="M824 184 Q806 164 784 178 L792 228 Q818 228 828 206 Z"/>
+              </g>
+              <!-- Back / Lats -->
+              <g class="muscle-group" data-muscle="back">
+                <path d="M664 182 Q696 160 726 184 L726 320 Q688 308 669 266 L658 220 Z"/>
+                <path d="M792 182 Q760 160 730 184 L730 320 Q768 308 787 266 L798 220 Z"/>
+              </g>
+              <!-- Triceps -->
+              <g class="muscle-group active" data-muscle="triceps">
+                <path d="M634 226 L662 232 L646 312 L620 302 Z"/>
+                <path d="M822 226 L794 232 L810 312 L836 302 Z"/>
+              </g>
+              <!-- Glutes & Hamstrings / Legs -->
+              <g class="muscle-group" data-muscle="legs">
+                <path d="M666 346 Q696 336 726 364 L722 528 Q692 540 670 518 Q656 436 666 346 Z"/>
+                <path d="M790 346 Q760 336 730 364 L734 528 Q764 540 786 518 Q800 436 790 346 Z"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="selected-muscles-bar" id="selectedMusclesBar"></div>
+
+          <button class="btn-white-full" id="buildWorkoutBtn">شروع تمرین انتخاب‌شده</button>
+        </div>
+
+        <!-- Quick QR & Warmup Actions -->
+        <div class="two-col-grid">
+          <button class="card quick-tile" id="openQrFromTrain">
+            <div class="tile-icon">📷</div>
+            <div class="tile-title">اسکن QR دستگاه</div>
+            <div class="tile-desc">آموزش سریع حرکت با اسکن بارکد دستگاه</div>
+          </button>
+          <button class="card quick-tile" id="startCardioBtn">
+            <div class="tile-icon">⚡</div>
+            <div class="tile-title">گرم‌کردن سریع</div>
+            <div class="tile-desc">۵ دقیقه موبیلیتی و آماده‌سازی مفاصل</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIVE WORKOUT SESSION -->
+      <section class="view" id="view-session">
+        <div class="session-top-bar">
+          <button class="icon-btn" id="exitSessionBtn" aria-label="بازگشت">✕</button>
+          <div class="session-status">
+            <span class="dot-live"></span>
+            <span>در حال تمرین</span>
+            <span class="mono" id="sessionElapsed">00:00</span>
+          </div>
+          <button class="btn-finish-sm" id="finishSessionBtn">پایان</button>
+        </div>
+
+        <!-- Exercise Progress Bar -->
+        <div class="ex-progress-meta">
+          <span id="exCounterText">حرکت ۱ از ۴</span>
+          <span id="sessionVolumeText" class="mono">۰ کیلوگرم حجم</span>
+        </div>
+        <div class="ex-steps-bar" id="exStepsBar"></div>
+
+        <!-- Active Exercise Header -->
+        <div class="ex-header">
+          <div>
+            <h2 class="ex-name" id="exNameFa">پرس سینه هالتر</h2>
+            <div class="ex-name-en" id="exNameEn">Barbell Bench Press • دستگاه شماره ۴</div>
+          </div>
+          <button class="btn-swap" id="nextExerciseBtn">حرکت بعدی ←</button>
+        </div>
+
+        <div class="ex-last-row">
+          <span class="last-tag">جلسه قبل:</span>
+          <span class="mono" id="exLastRecord">۸۰×۸ • ۸۰×۸ • ۸۲.۵×۶</span>
+        </div>
+
+        <!-- Visual Exercise Demonstration Card -->
+        <div class="card ex-visual-card">
+          <div class="ex-visual-svg" id="exVisualContainer"></div>
+          <div class="ex-coach-tip" id="exCoachTip">نکته مربی: کتف‌ها را به نیمکت بچسبانید و هنگام پایین آوردن دم بگیرید.</div>
+        </div>
+
+        <!-- Rest Timer Widget (GymMane Style) -->
+        <div class="card rest-card" id="restCard">
+          <div class="rest-controls-row">
+            <button class="rest-adj-btn" data-adj="-15">۱۵-</button>
+            <div class="rest-status-pill" id="restStatusLabel">تایمر استراحت آماده</div>
+            <button class="rest-adj-btn" data-adj="15">۱۵+</button>
+          </div>
+          <div class="rest-bars" id="restBars"></div>
+          <div class="rest-readout-row">
+            <div class="rest-meta">
+              <div class="rest-meta-val mono" id="restTargetLabel">۰۱:۳۰</div>
+              <div class="rest-meta-lbl">هدف</div>
+            </div>
+            <button class="rest-big-time mono" id="toggleRestBtn" title="توقف یا شروع تایمر">۰۱:۳۰</button>
+            <div class="rest-meta">
+              <div class="rest-meta-val mono" id="setsDoneCounter">۰/۳</div>
+              <div class="rest-meta-lbl">ست‌ها</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sets Table -->
+        <div class="card sets-card">
+          <div class="sets-head">
+            <span>ست</span>
+            <span>تکرار</span>
+            <span>وزنه (kg)</span>
+            <span>ثبت</span>
+          </div>
+          <div id="setsList"></div>
+          <button class="btn-add-set" id="addSetBtn">+ افزودن ست جدید</button>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROGRESS -->
+      <section class="view" id="view-progress">
+        <div class="eyebrow">گزارش عملکرد</div>
+        <h1 class="page-title">روند پیشرفت شما</h1>
+
+        <div class="two-col-grid">
+          <div class="card kpi-card">
+            <div class="stat-label">رکورد پرس سینه (1RM)</div>
+            <div class="kpi-val">۹۸ <small>کیلوگرم</small></div>
+            <div class="kpi-delta up">+۶.۵٪ نسبت به ماه قبل</div>
+          </div>
+          <div class="card kpi-card">
+            <div class="stat-label">تعداد جلسات این ماه</div>
+            <div class="kpi-val">۱۶ <small>جلسه</small></div>
+            <div class="kpi-delta up">رتبه ۳ در باشگاه 🏆</div>
+          </div>
+        </div>
+
+        <!-- Strength Curve SVG -->
+        <div class="card chart-card">
+          <div class="card-head-row">
+            <h3>نمودار رشد حجم تمرین (تن)</h3>
+            <span class="chip">۶ هفته اخیر</span>
+          </div>
+          <svg viewBox="0 0 320 120" class="line-chart">
+            <defs>
+              <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="16" y1="25" x2="304" y2="25" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <line x1="16" y1="60" x2="304" y2="60" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <line x1="16" y1="95" x2="304" y2="95" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+            <path d="M20 92 L76 80 L132 72 L188 55 L244 42 L300 22 L300 110 L20 110 Z" fill="url(#areaGrad)"/>
+            <path d="M20 92 L76 80 L132 72 L188 55 L244 42 L300 22" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="92" r="4" fill="var(--accent)"/>
+            <circle cx="76" cy="80" r="4" fill="var(--accent)"/>
+            <circle cx="132" cy="72" r="4" fill="var(--accent)"/>
+            <circle cx="188" cy="55" r="4" fill="var(--accent)"/>
+            <circle cx="244" cy="42" r="4" fill="var(--accent)"/>
+            <circle cx="300" cy="22" r="5" fill="#fff" stroke="var(--accent)" stroke-width="3"/>
+          </svg>
+          <div class="chart-labels">
+            <span>هفته ۱</span><span>هفته ۲</span><span>هفته ۳</span><span>هفته ۴</span><span>هفته ۵</span><span>این هفته</span>
+          </div>
+        </div>
+
+        <!-- Activity Heatmap -->
+        <div class="card heatmap-card">
+          <div class="card-head-row">
+            <h3>نقشه حضور در باشگاه</h3>
+            <span class="section-muted">۲۸ روز اخیر</span>
+          </div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+
+        <!-- Personal Records -->
+        <div class="card pr-card">
+          <div class="card-head-row">
+            <h3>رکوردهای شخصی ثبت‌شده</h3>
+          </div>
+          <div class="pr-row">
+            <span>پرس سینه هالتر</span>
+            <strong class="mono accent-text">۸۵ kg × ۶</strong>
+          </div>
+          <div class="pr-row">
+            <span>اسکوات آزاد</span>
+            <strong class="mono accent-text">۱۱۰ kg × ۵</strong>
+          </div>
+          <div class="pr-row">
+            <span>لت سیم‌کش از جلو</span>
+            <strong class="mono accent-text">۷۰ kg × ۱۰</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: COACH & CLUB MANAGER PANEL -->
+      <section class="view" id="view-coach">
+        <div class="eyebrow">ویژه مدیر باشگاه و مربیان</div>
+        <h1 class="page-title">پنل مدیریت باشگاه</h1>
+        <p class="subtitle">ببینید مربی‌ها چطور در چند ثانیه برنامه می‌فرستند و شهریه‌ها را مدیریت می‌کنند.</p>
+
+        <!-- Club Owner Stats -->
+        <div class="three-col-grid">
+          <div class="card mini-kpi">
+            <div class="mini-num">۱۴۸</div>
+            <div class="mini-lbl">عضو فعال</div>
+          </div>
+          <div class="card mini-kpi">
+            <div class="mini-num accent-text">۱۱</div>
+            <div class="mini-lbl">در آستانه تمدید</div>
+          </div>
+          <div class="card mini-kpi">
+            <div class="mini-num sage-text">۹۲٪</div>
+            <div class="mini-lbl">رضایت اعضا</div>
+          </div>
+        </div>
+
+        <!-- Assign Plan Form (Actually updates Athlete Home!) -->
+        <div class="card coach-assign-card">
+          <div class="card-head-row">
+            <h3>ارسال برنامه به گوشی شاگرد</h3>
+            <span class="badge-vip">زنده</span>
+          </div>
+          <div class="form-group">
+            <label>انتخاب ورزشکار</label>
+            <select id="coachAthleteSelect" class="input-field">
+              <option value="امیرحسین رضایی">امیرحسین رضایی (VIP)</option>
+              <option value="سارا محمدی">سارا محمدی (برنامه کاهش وزن)</option>
+              <option value="پویا کریمی">پویا کریمی (حجم و قدرت)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>انتخاب برنامه تمرینی امروز</label>
+            <select id="coachPlanSelect" class="input-field">
+              <option value="push">بالاتنه — سینه و پشت‌بازو (۴ حرکت)</option>
+              <option value="pull">کششی — زیربغل و جلوبازو (۴ حرکت)</option>
+              <option value="legs">پایین‌تنه — پا و شکم (۴ حرکت)</option>
+            </select>
+          </div>
+          <button class="btn-primary-full" id="sendPlanToAthleteBtn">ارسال فوری به صفحه شاگرد</button>
+          <div class="form-hint">با زدن این دکمه، برنامه در تب «خانه» همین دمو بلافاصله عوض می‌شود!</div>
+        </div>
+
+        <!-- Expiring Memberships List -->
+        <div class="card pr-card">
+          <div class="card-head-row">
+            <h3>اعضای نیازمند یادآوری تمدید</h3>
+          </div>
+          <div class="member-row">
+            <div>
+              <div class="member-name">مهدی کاظمی</div>
+              <div class="member-sub">پایان اشتراک: ۳ روز دیگر</div>
+            </div>
+            <button class="btn-soft-accent notify-btn" data-name="مهدی کاظمی">ارسال پیامک</button>
+          </div>
+          <div class="member-row">
+            <div>
+              <div class="member-name">نگین احمدی</div>
+              <div class="member-sub">پایان اشتراک: ۵ روز دیگر</div>
+            </div>
+            <button class="btn-soft-accent notify-btn" data-name="نگین احمدی">ارسال پیامک</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Nav (GymMane Style) -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-tab="home" aria-label="خانه">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>خانه</span>
+      </button>
+      <button class="nav-item" data-tab="progress" aria-label="پیشرفت">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+        <span>پیشرفت</span>
+      </button>
+      <button class="nav-center-btn" data-tab="train" aria-label="شروع تمرین">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 19 12 7 19 7 5"/></svg>
+      </button>
+      <button class="nav-item" data-tab="session" aria-label="تمرین زنده">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>
+        <span>تمرین</span>
+      </button>
+      <button class="nav-item" data-tab="coach" aria-label="پنل مربی">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>پنل مربی</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: Presenter / Club Branding Customizer -->
+  <div class="modal-backdrop" id="brandModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>شخصی‌سازی سریع برای پرزنت</h3>
+        <button class="icon-btn" data-close="brandModal">✕</button>
+      </div>
+      <p class="subtitle">قبل از جلسه با هر صاحب باشگاه، نام و رنگ باشگاه خودش را اینجا بزنید تا کل اپ با برند او نمایش داده شود!</p>
+      <div class="form-group">
+        <label>نام باشگاه هدف</label>
+        <input type="text" id="inputClubName" class="input-field" placeholder="مثلاً: باشگاه رویال فیت" />
+      </div>
+      <div class="form-group">
+        <label>نام ورزشکار نمونه</label>
+        <input type="text" id="inputAthleteName" class="input-field" placeholder="مثلاً: امیرحسین" />
+      </div>
+      <div class="form-group">
+        <label>نام مربی</label>
+        <input type="text" id="inputCoachName" class="input-field" placeholder="مثلاً: مربی شهاب" />
+      </div>
+      <div class="form-group">
+        <label>رنگ برند باشگاه</label>
+        <div class="color-swatches" id="colorSwatches">
+          <button class="swatch active" data-color="#F97316" style="background:#F97316" title="نارنجی انرژی (پیش‌فرض)"></button>
+          <button class="swatch" data-color="#D9A184" style="background:#D9A184" title="مسی لوکس"></button>
+          <button class="swatch" data-color="#E63946" style="background:#E63946" title="قرمز ورزشی"></button>
+          <button class="swatch" data-color="#A3E635" style="background:#A3E635" title="سبز نئون"></button>
+          <button class="swatch" data-color="#38BDF8" style="background:#38BDF8" title="آبی مدرن"></button>
+          <button class="swatch" data-color="#F59E0B" style="background:#F59E0B" title="طلایی"></button>
+        </div>
+      </div>
+      <button class="btn-primary-full" id="saveBrandBtn">اعمال تغییرات روی کل اپ</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Machine QR Scanner Demo -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>اسکن QR دستگاه‌های باشگاه</h3>
+        <button class="icon-btn" data-close="qrModal">✕</button>
+      </div>
+      <div class="qr-scanner-frame">
+        <div class="qr-scan-line"></div>
+        <div class="qr-label">روی یکی از دستگاه‌های نمونه زیر بزنید تا اثر اسکن QR را ببینید:</div>
+      </div>
+      <div class="qr-machines-list">
+        <button class="qr-machine-item" data-machine="bench">
+          <div>
+            <strong>دستگاه #۰۴ — پرس سینه هالتر</strong>
+            <span>سینه • آموزش اجرا + ثبت مستقیم وزنه</span>
+          </div>
+          <span class="chip">باز کردن</span>
+        </button>
+        <button class="qr-machine-item" data-machine="lat">
+          <div>
+            <strong>دستگاه #۱۱ — لت سیم‌کش از جلو</strong>
+            <span>زیربغل • آموزش اجرا + ثبت مستقیم وزنه</span>
+          </div>
+          <span class="chip">باز کردن</span>
+        </button>
+        <button class="qr-machine-item" data-machine="squat">
+          <div>
+            <strong>دستگاه #۱۹ — اسکوات اسمیت</strong>
+            <span>پا • آموزش اجرا + ثبت مستقیم وزنه</span>
+          </div>
+          <span class="chip">باز کردن</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
